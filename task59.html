@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Excel Export Module</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 40px;
+        }
+
+        input {
+            width: 250px;
+            padding: 8px;
+            margin: 5px;
+        }
+
+        button {
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Export Data to Excel</h2>
+
+<input type="text" id="customer" placeholder="Customer Name"><br>
+
+<input type="text" id="product" placeholder="Product Name"><br>
+
+<input type="number" id="quantity" placeholder="Quantity"><br>
+
+<input type="number" id="price" placeholder="Price"><br><br>
+
+<button onclick="exportExcel()">
+Export Excel
+</button>
+
+<script>
+async function exportExcel() {
+
+    const data = {
+        customer:
+            document.getElementById("customer").value,
+
+        product:
+            document.getElementById("product").value,
+
+        quantity:
+            document.getElementById("quantity").value,
+
+        price:
+            document.getElementById("price").value
+    };
+
+    const response = await fetch(
+        "http://localhost:3000/export-excel",
+        {
+            method: "POST",
+
+            headers: {
+                "Content-Type":
+                "application/json"
+            },
+
+            body: JSON.stringify(data)
+        }
+    );
+
+    const blob = await response.blob();
+
+    const url =
+        window.URL.createObjectURL(blob);
+
+    const a =
+        document.createElement("a");
+
+    a.href = url;
+    a.download = "invoice.xlsx";
+
+    a.click();
+}
+</script>
+
+</body>
+</html>
